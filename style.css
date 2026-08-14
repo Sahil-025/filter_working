@@ -1,0 +1,539 @@
+/* =========================
+   THEME COLORS
+========================= */
+
+:root {
+    --primary: #e85d04;
+    --primary-dark: #c94d03;
+    --primary-light: #fff3eb;
+
+    --background: #faf9f7;
+    --card: #ffffff;
+
+    --text: #222222;
+    --muted: #777777;
+
+    --border: #eadfd7;
+
+    --success: #2f7d32;
+}
+
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+
+/* =========================
+   NAVBAR / FILTERS
+========================= */
+
+ul {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    list-style: none;
+    justify-content: center;
+    margin: 10px;
+}
+
+li {
+    height: 38px;
+}
+
+ul button {
+    height: 100%;
+    width: 110px;
+
+    border: 1px solid var(--primary);
+    border-radius: 50px;
+
+    background: var(--primary);
+    color: white;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+ul button:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(232, 93, 4, 0.25);
+}
+
+
+/* =========================
+   RESTAURANT CONTAINER
+========================= */
+
+.restaurant-container {
+    width: 90%;
+    max-width: 1400px;
+
+    margin: 35px auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 28px;
+}
+
+
+/* =========================
+   RESTAURANT CARD
+========================= */
+
+.restaurant-card {
+    background: var(--card);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+
+    box-shadow: 0 4px 15px rgba(80, 45, 20, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 15px 35px rgba(80, 45, 20, 0.13);
+}
+
+
+/* =========================
+   IMAGE
+========================= */
+
+.restaurant-image {
+    width: 100%;
+    height: 220px;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.4s ease;
+}
+
+.restaurant-card:hover .restaurant-image {
+    transform: scale(1.04);
+}
+
+
+/* =========================
+   INFORMATION
+========================= */
+
+.restaurant-info {
+    padding: 18px 19px 20px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.restaurant-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.restaurant-header h2 {
+    font-size: 19px;
+    font-weight: 650;
+
+    color: var(--text);
+
+    letter-spacing: -0.2px;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================
+   RATING
+========================= */
+
+.rating {
+    background: var(--success);
+
+    color: white;
+
+    padding: 6px 9px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   FOOD TYPE
+========================= */
+
+.food-type {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin-top: 7px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   PRICE + DISTANCE
+========================= */
+
+.details {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 15px;
+
+    color: #444;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* =========================
+   LOCATION
+========================= */
+
+.location {
+    margin-top: 11px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================
+   OFFER
+========================= */
+
+.offer {
+    margin-top: 15px;
+
+    padding: 10px 12px;
+
+    border-radius: 9px;
+
+    background: var(--primary-light);
+
+    color: var(--primary-dark);
+
+    border: 1px solid #ffd8c2;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.restaurant-footer {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+    padding-top: 13px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   FILTER OVERLAY
+========================= */
+
+.filter-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(40, 20, 10, 0.45);
+
+    backdrop-filter: blur(5px);
+
+    z-index: 9999;
+}
+
+
+/* =========================
+   FILTER CARD
+========================= */
+
+.filter-card {
+    width: 320px;
+
+    padding: 28px;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border-radius: 18px;
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 20px 50px rgba(80, 45, 20, 0.25),
+        0 5px 15px rgba(80, 45, 20, 0.1);
+}
+
+
+/* =========================
+   FILTER HEADING
+========================= */
+
+.filter-card h3 {
+    margin: 0 0 20px;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    color: var(--text);
+}
+
+
+/* =========================
+   FILTER OPTION
+========================= */
+
+.filter-option {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    margin-bottom: 10px;
+
+    border-radius: 12px;
+
+    background: #faf7f4;
+
+    border: 1px solid transparent;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.filter-option:hover {
+    background: var(--primary-light);
+
+    border-color: #ffd8c2;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   RADIO
+========================= */
+
+.filter-option input {
+    width: 18px;
+    height: 18px;
+
+    accent-color: var(--primary);
+
+    cursor: pointer;
+}
+
+.filter-option span {
+    font-size: 15px;
+
+    color: #333;
+}
+
+
+/* =========================
+   FILTER BUTTONS
+========================= */
+
+.filter-buttons {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.filter-buttons button {
+    flex: 1;
+
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+
+/* =========================
+   APPLY FILTER
+========================= */
+
+#apply_filter {
+    background: var(--primary);
+
+    color: white;
+
+    box-shadow:
+        0 5px 15px rgba(232, 93, 4, 0.25);
+}
+
+#apply_filter:hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(232, 93, 4, 0.35);
+}
+
+
+/* =========================
+   CLOSE
+========================= */
+
+#close_filter {
+    background: #f5f1ed;
+
+    color: #555;
+
+    border: 1px solid var(--border);
+}
+
+#close_filter:hover {
+    background: #ebe3dc;
+
+    color: #333;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   BUTTON CLICK
+========================= */
+
+.filter-buttons button:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+
+    .restaurant-container {
+        grid-template-columns: repeat(2, 1fr);
+
+        width: 90%;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+
+    .restaurant-container {
+        width: 92%;
+
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+
+        margin-top: 25px;
+    }
+
+    .restaurant-image {
+        height: 230px;
+    }
+
+    .filter-card {
+        width: calc(100% - 30px);
+        max-width: 350px;
+    }
+
+    ul {
+        flex-wrap: wrap;
+    }
+}
+
+.hidden{
+    display:none;
+}

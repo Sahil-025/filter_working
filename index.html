@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="nav-bar">
+        <ul>
+            <li><button id="filter">Filter</button></li>
+            <li><button id="rating_4.5_+">Rating 4.5+</button></li>
+            <li><button id="alocolhol">Serves Alcohol</button></li>
+            <li><button id="clear_filter">Clear Filter</button></li>
+           
+
+        </ul>
+
+
+      <div class="filter-overlay hidden" id="filter_card">
+    <div class="filter-card">
+        <h3>Sort by Price</h3>
+
+        <label class="filter-option">
+            <input type="radio" name="filter_option" value="low">
+            <span>Price: Low to High</span>
+        </label>
+
+        <label class="filter-option">
+            <input type="radio" name="filter_option" value="high">
+            <span>Price: High to Low</span>
+        </label>
+
+        <div class="filter-buttons">
+    <button id="apply_filter">Apply Filter</button>
+    <button id="close_filter">Close</button>
+</div>
+
+    </div>
+</div>
+
+    <div id="root" class="restaurant-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
